@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Only our own files may load. blob: is needed by the Presage camera worker. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; worker-src 'self' blob:; media-src blob:;">
+  <title>Rainmaker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="A dry land under a cloud. It turns green as you breathe slowly."></canvas>
+
+  <!-- First screen: explains the camera and asks for consent -->
+  <section id="menu" class="card">
+    <h1>Rainmaker</h1>
+    <p>The land is dry. Breathe slowly, and bring the rain back.</p>
+
+    <h2>Before the camera turns on</h2>
+    <ul>
+      <li>Presage SmartSpectra uses your camera to read your breathing, on this computer.</li>
+      <li>Rainmaker does not record video or save your breathing.</li>
+      <li>Presage uses the internet to check your key. Its optional usage reports are switched off.</li>
+      <li>The camera turns off when you press Stop or finish.</li>
+    </ul>
+    <p class="small">This is a game, not a medical tool. Never force or hold your breath. If you feel dizzy, stop and breathe normally.</p>
+
+    <label class="field">Presage API key
+      <input id="key" type="password" autocomplete="off" spellcheck="false">
+    </label>
+    <label><input id="remember" type="checkbox"> Remember my key on this computer</label>
+    <label><input id="agree" type="checkbox"> I am 18 or older and I agree to use my camera</label>
+
+    <div class="buttons">
+      <button id="start" disabled>Start with camera</button>
+      <button id="practice" class="plain">Practice without camera</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+
+  <!-- While playing -->
+  <section id="playing" hidden>
+    <p id="message" aria-live="polite"></p>
+    <video id="camera" autoplay playsinline muted></video>
+    <div id="panel">
+      <div><strong id="rate">--</strong> breaths a minute</div>
+      <label>Land recovered <progress id="bar" max="1" value="0"></progress></label>
+      <button id="mute" class="plain">Sound off</button>
+      <button id="stop">Stop</button>
+    </div>
+    <p id="source"></p>
+  </section>
+
+  <!-- When the land is green -->
+  <section id="end" class="card low" hidden>
+    <h1>The rain came</h1>
+    <p id="result"></p>
+    <button id="again">Play again</button>
+  </section>
+
+  <script src="dist/app.bundle.js"></script>
+</body>
+</html>

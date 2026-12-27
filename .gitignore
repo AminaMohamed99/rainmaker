@@ -1,0 +1,4 @@
+# Things git should NOT upload to GitHub
+node_modules/
+dist/
+.env

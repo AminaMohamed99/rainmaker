@@ -1,0 +1,19 @@
+{
+  "name": "rainmaker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Breathe slowly and bring the rain back to a dry land. Built with the Presage SmartSpectra SDK.",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --outfile=dist/app.bundle.js --platform=browser --format=iife --log-level=warning",
+    "start": "npm run build && electron .",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "^0.25.0"
+  }
+}
